@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174A7E">
+  <meta name="description" content="SUNAT Conecta: orientación sencilla para tus trámites y obligaciones.">
+  <title>SUNAT Conecta | Orientación para ti</title>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="site-header" id="inicio">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="SUNAT Conecta, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>SUNAT Conecta</strong><span class="brand-subtitle">Servicios tributarios digitales</span></span>
+      </a>
+      <span class="header-note">Orientación clara, paso a paso</span>
+    </div>
+  </header>
+
+  <main id="contenido" class="page-shell">
+    <nav class="segment-nav" aria-label="Selecciona tu perfil" role="tablist">
+      <button class="segment-tab is-active" id="tab-independientes" type="button" role="tab" aria-controls="panel-independientes" data-segment="independientes" aria-selected="true">Trabajadores independientes</button>
+      <button class="segment-tab" id="tab-emprendedores" type="button" role="tab" aria-controls="panel-emprendedores" data-segment="emprendedores" aria-selected="false">Emprendedores</button>
+      <button class="segment-tab" id="tab-empresarios" type="button" role="tab" aria-controls="panel-empresarios" data-segment="empresarios" aria-selected="false">Pequeños empresarios</button>
+      <button class="segment-tab" id="tab-comerciantes" type="button" role="tab" aria-controls="panel-comerciantes" data-segment="comerciantes" aria-selected="false">Comerciantes</button>
+      <button class="segment-tab" id="tab-ciudadanos" type="button" role="tab" aria-controls="panel-ciudadanos" data-segment="ciudadanos" aria-selected="false">Necesito ayuda paso a paso</button>
+    </nav>
+
+    <section class="profile-panel" id="panel-independientes" data-panel="independientes" role="tabpanel" aria-labelledby="tab-independientes">
+      <div class="profile-heading">
+        <div><p class="eyebrow">TU ESPACIO PERSONAL</p><h2 id="title-independientes">Trabajadores independientes</h2>
+          <p>Revisa tus obligaciones, encuentra trámites frecuentes y consulta tu historial.</p></div>
+        <span class="profile-icon" aria-hidden="true">✦</span>
+      </div>
+      <div class="priority-banner">Prioridad: revisar obligaciones</div>
+      <div class="card-grid">
+        <article class="service-card">
+          <span class="step-label">ANTES · ORGANÍZATE</span><h3>Mis obligaciones</h3>
+          <p>Consulta una guía general de las obligaciones asociadas a tus recibos por honorarios.</p>
+          <form id="obligations-form" class="inline-form">
+            <label for="independent-id">DNI o RUC</label>
+            <div class="input-action"><input id="independent-id" name="identifier" inputmode="numeric" pattern="[0-9]{8,11}" minlength="8" maxlength="11" placeholder="8 a 11 dígitos" required><button class="button button-primary" type="submit">Consultar</button></div>
+          </form>
+          <p class="form-feedback" id="obligations-result" aria-live="polite"></p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DURANTE · RESUELVE</span><h3>Trámites frecuentes</h3>
+          <p>Accede a instrucciones rápidas para tus gestiones más comunes.</p>
+          <div class="action-list">
+            <button class="text-action" type="button" data-message="Para emitir un recibo por honorarios, ingresa a SUNAT Operaciones en Línea, elige Recibos por Honorarios Electrónicos y completa los datos de tu cliente.">Emitir recibo por honorarios <span aria-hidden="true">→</span></button>
+            <button class="text-action" type="button" data-message="Para suspender retenciones de cuarta categoría, solicita la constancia de suspensión desde SUNAT Operaciones en Línea. Verifica primero si cumples los límites vigentes.">Solicitar suspensión de retenciones <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DESPUÉS · VERIFICA</span><h3>Mi historial</h3>
+          <p>Revisa los pasos que completaste en esta demostración.</p>
+          <button class="button button-secondary" type="button" data-action="history">Ver actividad reciente</button>
+          <p class="form-feedback" id="independent-history" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-panel" id="panel-emprendedores" data-panel="emprendedores" role="tabpanel" aria-labelledby="tab-emprendedores" hidden>
+      <div class="profile-heading"><div><p class="eyebrow">EMPIEZA CON CONFIANZA</p><h2 id="title-emprendedores">Emprendedores</h2>
+        <p>Conoce qué necesitas, sigue una guía práctica y revisa el avance de tus pasos.</p></div><span class="profile-icon" aria-hidden="true">↗</span></div>
+      <div class="priority-banner">Antes de empezar: revisa tus documentos</div>
+      <div class="card-grid">
+        <article class="service-card">
+          <span class="step-label">ANTES · PREPÁRATE</span><h3>Requisitos y documentos</h3><p>Marca lo que ya tienes listo para iniciar tu formalización.</p>
+          <div class="check-list"><label><input type="checkbox"> Documento de identidad vigente</label><label><input type="checkbox"> Domicilio fiscal definido</label><label><input type="checkbox"> Actividad económica identificada</label></div>
+          <p class="form-feedback" id="requirements-count" aria-live="polite">0 de 3 requisitos marcados.</p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DURANTE · AVANZA</span><h3>Guía de trámites</h3><p>Explora los pasos básicos para comenzar a operar formalmente.</p>
+          <ol class="guide-list"><li>Define tu actividad y elige una forma de operar.</li><li>Inscríbete en el RUC y elige un régimen tributario.</li><li>Configura tus comprobantes y revisa tus obligaciones.</li></ol>
+          <button class="button button-primary" type="button" data-action="guide">Marcar guía como revisada</button>
+          <p class="form-feedback" id="guide-feedback" aria-live="polite"></p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DESPUÉS · DA SEGUIMIENTO</span><h3>Seguimiento</h3><p>Consulta el estado de un trámite de ejemplo con tu código.</p>
+          <form id="tracking-form" class="inline-form"><label for="tracking-code">Código de seguimiento</label>
+            <div class="input-action"><input id="tracking-code" name="code" placeholder="Ej. SC-2048" required><button class="button button-secondary" type="submit">Consultar</button></div></form>
+          <p class="form-feedback" id="tracking-result" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-panel" id="panel-empresarios" data-panel="empresarios" role="tabpanel" aria-labelledby="tab-empresarios" hidden>
+      <div class="profile-heading"><div><p class="eyebrow">GESTIONA TU NEGOCIO</p><h2 id="title-empresarios">Pequeños empresarios</h2>
+        <p>Organiza tus fechas, estima importes referenciales y revisa tus tareas pendientes.</p></div><span class="profile-icon" aria-hidden="true">▦</span></div>
+      <div class="priority-banner">Prioridad: revisar próximos vencimientos</div>
+      <div class="card-grid">
+        <article class="service-card">
+          <span class="step-label">ANTES · PLANIFICA</span><h3>Plazos tributarios</h3><p>El cronograma depende del último dígito de tu RUC y del calendario oficial.</p>
+          <button class="button button-secondary" type="button" data-action="deadlines">Ver orientación de plazos</button>
+          <p class="form-feedback" id="deadlines-result" aria-live="polite"></p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DURANTE · ESTIMA</span><h3>Simulador tributario</h3><p>Calcula un ejemplo referencial. No reemplaza una declaración ni asesoría tributaria.</p>
+          <form id="simulator-form" class="stack-form">
+            <label for="monthly-income">Ingresos del mes (S/)</label><input id="monthly-income" name="income" type="number" min="0" step="0.01" placeholder="Ej. 5000" required>
+            <label for="monthly-expenses">Gastos del mes (S/)</label><input id="monthly-expenses" name="expenses" type="number" min="0" step="0.01" placeholder="Ej. 1200" required>
+            <button class="button button-primary" type="submit">Calcular estimado</button>
+          </form>
+          <p class="form-feedback" id="simulator-result" aria-live="polite"></p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DESPUÉS · CONFIRMA</span><h3>Obligaciones pendientes</h3><p>Usa esta lista de ejemplo para organizar tus próximos pasos.</p>
+          <div class="check-list" id="pending-list"><label><input type="checkbox"> Revisar comprobantes emitidos</label><label><input type="checkbox"> Verificar vencimiento del periodo</label><label><input type="checkbox"> Preparar información contable</label></div>
+          <p class="form-feedback" id="pending-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-panel" id="panel-comerciantes" data-panel="comerciantes" role="tabpanel" aria-labelledby="tab-comerciantes" hidden>
+      <div class="profile-heading"><div><p class="eyebrow">FORMALIZA TU ACTIVIDAD</p><h2 id="title-comerciantes">Comerciantes</h2>
+        <p>Encuentra orientación inicial, recibe ayuda durante el proceso y consulta el estado de tu avance.</p></div><span class="profile-icon" aria-hidden="true">⌂</span></div>
+      <div class="priority-banner">Primer paso: identifica tus requisitos</div>
+      <div class="card-grid">
+        <article class="service-card">
+          <span class="step-label">ANTES · INFÓRMATE</span><h3>Orientación para formalizar</h3><p>La ruta puede variar según la actividad, el lugar y la forma de negocio.</p>
+          <button class="button button-secondary" type="button" data-action="formalization">Ver mi ruta inicial</button>
+          <p class="form-feedback" id="formalization-result" aria-live="polite"></p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DURANTE · TE ACOMPAÑAMOS</span><h3>Asistente de trámites</h3><p>Cuéntanos qué deseas hacer para mostrarte una primera orientación.</p>
+          <form id="merchant-form" class="stack-form"><label for="merchant-task">¿Qué necesitas?</label>
+            <select id="merchant-task" required><option value="">Selecciona un trámite</option><option value="ruc">Inscribirme o actualizar mi RUC</option><option value="receipts">Emitir comprobantes</option><option value="regime">Conocer un régimen tributario</option></select>
+            <button class="button button-primary" type="submit">Mostrar pasos</button></form>
+          <p class="form-feedback" id="merchant-result" aria-live="polite"></p>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DESPUÉS · REVISA</span><h3>Estado de formalización</h3><p>Guarda el avance de esta sesión de demostración.</p>
+          <button class="button button-secondary" type="button" data-action="merchant-status">Consultar mi estado</button>
+          <p class="form-feedback" id="merchant-status-result" aria-live="polite">Aún no se ha iniciado un trámite simulado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-panel" id="panel-ciudadanos" data-panel="ciudadanos" role="tabpanel" aria-labelledby="tab-ciudadanos" hidden>
+      <div class="profile-heading"><div><p class="eyebrow">A TU PROPIO RITMO</p><h2 id="title-ciudadanos">Te ayudamos paso a paso</h2>
+        <p>Instrucciones sencillas, un formulario guiado y una confirmación antes de terminar.</p></div><span class="profile-icon" aria-hidden="true">♡</span></div>
+      <div class="priority-banner">Puedes avanzar a tu propio ritmo</div>
+      <div class="citizen-layout">
+        <article class="service-card instructions-card">
+          <span class="step-label">ANTES · LEE CON CALMA</span><h3>¿Cómo funciona?</h3>
+          <ol class="guide-list"><li>Elige el trámite que quieres realizar.</li><li>Completa solo los datos que te pedimos.</li><li>Revisa el resumen antes de confirmar.</li></ol>
+          <p class="plain-note">Esta herramienta es una demostración. No envía tus datos ni realiza trámites reales.</p>
+        </article>
+        <article class="service-card citizen-form-card">
+          <span class="step-label">DURANTE · COMPLETA</span><h3>Formulario guiado</h3>
+          <form id="citizen-form" class="stack-form">
+            <label for="citizen-name">¿Cómo te llamas?</label><input id="citizen-name" name="name" autocomplete="name" placeholder="Escribe tu nombre" required>
+            <label for="citizen-operation">¿Qué deseas hacer?</label><select id="citizen-operation" name="operation" required><option value="">Elige una opción</option><option value="Consultar información">Consultar información</option><option value="Actualizar mis datos">Actualizar mis datos</option><option value="Revisar mis comprobantes">Revisar mis comprobantes</option></select>
+            <button class="button button-primary" type="submit">Revisar mi solicitud</button>
+          </form>
+        </article>
+        <article class="service-card">
+          <span class="step-label">DESPUÉS · CONFIRMA</span><h3>Confirmación de operación</h3>
+          <p>Verifica aquí el resultado de tu solicitud de demostración.</p>
+          <div class="confirmation-box" id="citizen-confirmation" aria-live="polite">Aún no has enviado el formulario. Completa los datos para ver la confirmación.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="assistant-card" aria-labelledby="assistant-title">
+      <div class="assistant-icon" aria-hidden="true">✦</div>
+      <div class="assistant-content"><div class="assistant-heading"><div><p class="eyebrow">ORIENTACIÓN INMEDIATA</p><h2 id="assistant-title">Asistente IA</h2></div><span class="simulation-badge">Simulación</span></div>
+        <p>Haz una pregunta y te responderé con orientación general para el perfil seleccionado. No es una persona ni una asesoría oficial.</p>
+        <form id="assistant-form" class="assistant-form"><label class="visually-hidden" for="assistant-question">Escribe tu consulta</label><input id="assistant-question" name="question" placeholder="¿Qué obligación debo atender primero?" required>
+          <button class="button button-primary" type="submit">Enviar consulta</button></form>
+        <p class="assistant-answer" id="assistant-answer" aria-live="polite">Hola. Selecciona tu perfil y cuéntame qué necesitas.</p>
+      </div>
+    </section>
+    <p class="disclaimer">SUNAT Conecta es una experiencia demostrativa. Para información oficial, consulta los canales vigentes de SUNAT.</p>
+  </main>
+  <nav class="bottom-nav" aria-label="Navegación inferior">
+    <a href="#inicio" data-bottom="home"><span aria-hidden="true">⌂</span>Inicio</a>
+    <button type="button" data-bottom="procedures"><span aria-hidden="true">≡</span>Trámites</button>
+    <button type="button" data-bottom="help"><span aria-hidden="true">?</span>Ayuda</button>
+  </nav>
+</body>
+</html>
